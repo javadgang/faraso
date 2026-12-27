@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35"><meta name="application-name" content="فراسو | گفتارنگار"><meta name="description" content="گفتارنگار؛ تبدیل گفتار به نوشتار">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>گفتارنگار | فراسو</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="../../"><span class="brand-icon">گ</span><span><b>گفتارنگار</b><small>صدایت، نوشته‌ات</small></span></a><a class="icon-btn back-faraso" href="../../">بازگشت به فراسو ←</a>
+    <div class="top-actions"><button id="openAuthBtn" class="icon-btn auth-open-btn">ثبت‌نام / ورود</button><img id="profileAvatar" class="profile-avatar" alt="" hidden><span id="accountStatus" class="account-status">در حال بررسی حساب…</span><button id="logoutBtn" class="icon-btn" hidden>خروج</button><span class="status"><i></i> آماده به کار</span><button class="icon-btn" id="installBtn" hidden title="نصب برنامه">＋ نصب</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">دستیار هوشمند نوشتار</div>
+      <h1>هر چیزی که می‌گویی،<br><em>به نوشتار تبدیل کن.</em></h1>
+      <p>ضبط کن، فایل صوتی انتخاب کن و متن را ویرایش و ذخیره کن.</p><button id="heroAuthBtn" class="hero-auth-btn">شروع با ثبت‌نام یا ورود با گوگل</button>
+    </section>
+    <section id="authPanel" class="auth-panel" hidden><div class="auth-panel-head"><b>ورود یا ثبت‌نام در گفتارنگار</b><span>با حساب گوگل وارد شو؛ اگر اولین بار است، حسابت خودکار ساخته می‌شود.</span></div><button id="googleAuthBtn" class="google-auth-btn" type="button"><span>G</span> ادامه با گوگل</button><p id="authStatus" role="status">برای ضبط صدا یا تبدیل فایل، ابتدا وارد حساب شو.</p></section>
+    <section class="workspace">
+      <aside class="control-panel">
+        <div class="panel-head"><span class="mic-orb">🎙</span><div><b>شروع گفتارنگاری</b><small>میکروفون یا فایل صوتی</small></div></div>
+        <div class="mode-label">روش تشخیص گفتار زنده</div>
+        <div class="mode-switch"><button class="mode active" data-mode="online">آنلاین <small>پشتیبانی مرورگر</small></button><button class="mode" data-mode="offline">محلی <small>روی دستگاه</small></button></div>
+        <label class="field-label" for="language">زبان گفتار</label>
+        <select id="language"><option value="fa-IR">فارسی</option><option value="ar-SA">عربی</option><option value="en-US">انگلیسی</option></select>
+        <button id="recordBtn" class="record-btn"><span>●</span> شروع ضبط</button>
+        <div class="record-hint" id="recordHint">برای شروع، اجازه دسترسی به میکروفون را بده.</div>
+        <div class="or"><span>یا فایل صوتی</span></div>
+        <label class="upload-btn"><span>↥</span> انتخاب فایل صوتی<input id="audioFile" type="file" accept="audio/*"></label>
+        <div id="fileInfo" class="file-info" hidden></div>
+        <audio id="audioPlayer" controls hidden></audio>
+        <button id="transcribeBtn" class="transcribe-btn" disabled>تبدیل فایل به متن</button>
+        <div id="transcribeStatus" class="transcribe-status" role="status" aria-live="polite">پس از انتخاب فایل، دکمه تبدیل فعال می‌شود.</div>
+        <p class="tiny-note">فایل برای پردازش به سرور ارسال نمی‌شود. موتور تشخیص در اولین استفاده دانلود و روی دستگاه اجرا می‌شود.</p>
+      </aside>
+      <section class="editor-panel">
+        <div class="editor-head"><div><b>متن پیاده‌سازی‌شده</b><small id="editorState">آماده دریافت گفتار</small></div><div class="editor-tools"><button id="copyBtn" class="tool-btn">کپی متن</button><button id="saveBtn" class="tool-btn primary">ذخیره</button></div></div>
+        <textarea id="transcript" placeholder="متن گفتار شما اینجا نمایش داده می‌شود..."></textarea>
+        <div class="editor-foot"><span id="wordCount">۰ واژه</span><span>قابل ویرایش</span></div>
+      </section>
+    </section>
+    <section class="history">
+      <div class="history-head"><div><h2>آخرین نوشته‌ها</h2><p>تاریخچه به حساب گوگل تو متصل است و روی همه دستگاه‌ها در دسترس می‌ماند.</p></div><button id="clearHistory" class="text-btn">پاک‌کردن تاریخچه</button></div>
+      <div class="history-tools"><span id="historySelectionInfo">برای ترکیب، چند نوشته را انتخاب کن.</span><button id="mergeHistory" class="text-btn" disabled>ترکیب نوشته‌های انتخاب‌شده</button></div>
+      <div id="historyList" class="history-list"><div class="empty">هنوز متنی ذخیره نکرده‌ای.</div></div>
+    </section>
+  </main>
+  <footer>گفتارنگار در فراسو <span>تاریخچه نوشته‌ها در حساب کاربری ذخیره می‌شود</span></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body></html>
