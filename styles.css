@@ -137,3 +137,76 @@ img, video, iframe { max-width:100%; }
   .card { padding:14px; }
   .hero h1 { overflow-wrap:anywhere; }
 }
+
+
+/* بازچینی قطعی برای موبایل و پنجره‌های باریک */
+@media screen and (max-width: 900px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+  }
+  body { min-width: 0 !important; }
+  header, main, footer {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  header {
+    padding-left: 14px;
+    padding-right: 14px;
+    gap: 9px;
+  }
+  main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .hero {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .hero > * { width: 100%; min-width: 0; }
+  .art { max-width: 100%; }
+  .grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+  .card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .apps, .tools, .heading, .about, .search {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .about { flex-wrap: wrap; }
+  .about > div { min-width: 0; flex: 1 1 180px; }
+  .about > a { margin-right: 0; }
+  .account-top, .account-main {
+    width: 100%;
+    max-width: 100%;
+  }
+  .auth-shell, .dashboard-shell, .auth-card, .dashboard-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  footer { flex-wrap: wrap; }
+}
+@media screen and (max-width: 420px) {
+  header { padding-left: 9px; padding-right: 9px; }
+  main { padding-left: 11px; padding-right: 11px; }
+  .brand b { font-size: 13px; }
+  .account-area .account { max-width: 125px; }
+  .account-area .account span { max-width: 78px; }
+  .hero h1 { font-size: clamp(31px, 8.5vw, 37px); }
+  .art { transform: scale(.76); transform-origin: center; margin-top: -18px; margin-bottom: -18px; }
+  .card { padding: 14px; }
+}
