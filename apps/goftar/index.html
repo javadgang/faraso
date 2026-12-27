@@ -2,23 +2,23 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b35"><meta name="application-name" content="فراسو | گفتارنگار"><meta name="description" content="گفتارنگار؛ تبدیل گفتار به نوشتار">
+<meta name="theme-color" content="#f6f5fb"><link rel="icon" type="image/png" href="../../1798378470616.png"><meta name="application-name" content="فراسو | گفتارنگار"><meta name="description" content="گفتارنگار؛ تبدیل گفتار به نوشتار">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 <title>گفتارنگار | فراسو</title>
-</head>
+<style>.faraso-logo{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:13px;padding:3px}</style></head>
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <a class="brand" href="../../"><span class="brand-icon">گ</span><span><b>گفتارنگار</b><small>صدایت، نوشته‌ات</small></span></a><a class="icon-btn back-faraso" href="../../">بازگشت به فراسو ←</a>
-    <div class="top-actions"><button id="openAuthBtn" class="icon-btn auth-open-btn">ثبت‌نام / ورود</button><img id="profileAvatar" class="profile-avatar" alt="" hidden><span id="accountStatus" class="account-status">در حال بررسی حساب…</span><button id="logoutBtn" class="icon-btn" hidden>خروج</button><span class="status"><i></i> آماده به کار</span><button class="icon-btn" id="installBtn" hidden title="نصب برنامه">＋ نصب</button></div>
+    <a class="brand" href="../../"><img src="../../1798378470616.png" alt="فراسو" class="faraso-logo"><span><b>گفتارنگار</b><small>صدایت، نوشته‌ات</small></span></a><a class="icon-btn back-faraso" href="../../?account=1">حساب کاربری فراسو</a>
+    <div class="top-actions"><span class="status"><i></i> متصل به فراسو</span><button class="icon-btn" id="installBtn" hidden title="نصب برنامه">＋ نصب</button></div>
   </header>
   <main>
     <section class="hero">
       <div class="eyebrow">دستیار هوشمند نوشتار</div>
       <h1>هر چیزی که می‌گویی،<br><em>به نوشتار تبدیل کن.</em></h1>
-      <p>ضبط کن، فایل صوتی انتخاب کن و متن را ویرایش و ذخیره کن.</p><button id="heroAuthBtn" class="hero-auth-btn">شروع با ثبت‌نام یا ورود با گوگل</button>
+      <p>ضبط کن، فایل صوتی انتخاب کن و متن را ویرایش و ذخیره کن.</p>
     </section>
-    <section id="authPanel" class="auth-panel" hidden><div class="auth-panel-head"><b>ورود یا ثبت‌نام در گفتارنگار</b><span>با حساب گوگل وارد شو؛ اگر اولین بار است، حسابت خودکار ساخته می‌شود.</span></div><button id="googleAuthBtn" class="google-auth-btn" type="button"><span>G</span> ادامه با گوگل</button><p id="authStatus" role="status">برای ضبط صدا یا تبدیل فایل، ابتدا وارد حساب شو.</p></section>
+
     <section class="workspace">
       <aside class="control-panel">
         <div class="panel-head"><span class="mic-orb">🎙</span><div><b>شروع گفتارنگاری</b><small>میکروفون یا فایل صوتی</small></div></div>
@@ -42,14 +42,10 @@
         <div class="editor-foot"><span id="wordCount">۰ واژه</span><span>قابل ویرایش</span></div>
       </section>
     </section>
-    <section class="history">
-      <div class="history-head"><div><h2>آخرین نوشته‌ها</h2><p>تاریخچه به حساب گوگل تو متصل است و روی همه دستگاه‌ها در دسترس می‌ماند.</p></div><button id="clearHistory" class="text-btn">پاک‌کردن تاریخچه</button></div>
-      <div class="history-tools"><span id="historySelectionInfo">برای ترکیب، چند نوشته را انتخاب کن.</span><button id="mergeHistory" class="text-btn" disabled>ترکیب نوشته‌های انتخاب‌شده</button></div>
-      <div id="historyList" class="history-list"><div class="empty">هنوز متنی ذخیره نکرده‌ای.</div></div>
-    </section>
   </main>
-  <footer>گفتارنگار در فراسو <span>تاریخچه نوشته‌ها در حساب کاربری ذخیره می‌شود</span></footer>
+  <footer>گفتارنگار در فراسو <span>فعالیت‌ها در تاریخچه حساب فراسو ثبت می‌شوند</span></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../faraso-auth.js"></script>
 <script src="app.js"></script>
 </body></html>
