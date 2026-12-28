@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5fb">
+<title>ذکرشمار | فراسو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#29263e;
+  --muted:#85839a;
+  --purple:#7665d8;
+  --line:#e8e5f0;
+  --green:#159b53;
+  --surface:#fff;
+  --page:900px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:#f6f5fb;
+  color:var(--ink);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{
+  width:min(100% - 28px,var(--page));
+  margin:auto;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  font-size:19px;
+}
+.logo{
+  width:43px;height:43px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#a69af2,#7261d4);
+  display:grid;place-items:center;
+  color:white;font-size:23px;
+  box-shadow:0 8px 18px #7969d43b;
+}
+.back{
+  text-decoration:none;
+  color:var(--purple);
+  background:white;
+  border:1px solid var(--line);
+  padding:9px 15px;
+  border-radius:13px;
+  font-size:12px;
+}
+.intro{text-align:center;padding:22px 0 25px}
+.intro small{color:var(--purple);font-weight:700}
+.intro h1{font-size:30px;margin:8px 0}
+.intro p{font-size:13px;color:var(--muted);margin:0}
+.layout{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:18px;
+  align-items:start;
+}
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:23px;
+  padding:19px;
+  box-shadow:0 10px 30px #39305d08;
+}
+.panel-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+.panel-title h2{font-size:15px;margin:0}
+.panel-title span{font-size:10px;color:var(--muted)}
+.items{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-align:right;
+  background:#faf9fd;
+  border:1px solid transparent;
+  border-radius:14px;
+  padding:12px;
+  color:var(--ink);
+  transition:.2s;
+}
+.item:hover{border-color:#dcd5fa}
+.item.active{
+  background:#f0edff;
+  border-color:#d9d0ff;
+}
+.item-icon{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:#eae5ff;
+  font-size:19px;
+  flex-shrink:0;
+}
+.item-info{flex:1;min-width:0}
+.item-info b{display:block;font-size:12px}
+.item-info small{font-size:10px;color:var(--muted)}
+.item-count{font-size:11px;color:var(--purple);font-weight:800}
+.counter{text-align:center}
+.counter-name{
+  font-size:14px;
+  font-weight:800;
+  margin:8px 0;
+}
+.arabic{
+  min-height:65px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  line-height:2;
+  color:#5e4f9d;
+  padding:10px 0;
+}
+.numbers{
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:8px;
+  margin:15px 0;
+}
+.current{
+  font-size:57px;
+  font-weight:900;
+  color:var(--purple);
+  line-height:1.3;
+  font-variant-numeric:tabular-nums;
+}
+.total{
+  color:var(--muted);
+  font-size:17px;
+}
+.progress{
+  height:9px;
+  background:#eeeaf8;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#a99bf4,#7160d4);
+  border-radius:20px;
+  transition:width .2s;
+}
+.stats{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+.main-button{
+  width:175px;height:175px;
+  border-radius:50%;
+  border:8px solid #eeeaff;
+  background:linear-gradient(145deg,#9283ed,#6654c7);
+  color:white;
+  font-size:25px;
+  font-weight:900;
+  margin:27px auto 15px;
+  box-shadow:0 12px 30px #7665d84b;
+  transition:transform .12s;
+}
+.main-button:active{transform:scale(.94)}
+.main-button:disabled{
+  background:#a6a1bd;
+  box-shadow:none;
+  cursor:default;
+}
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+.secondary{
+  background:#f4f2fb;
+  border:1px solid var(--line);
+  color:#665d91;
+  padding:9px 16px;
+  border-radius:12px;
+  font-size:11px;
+}
+.secondary.danger{color:#d45b65}
+.complete{
+  display:none;
+  background:#e9f8ef;
+  color:#168d4d;
+  border-radius:12px;
+  padding:11px;
+  font-size:12px;
+  margin-top:12px;
+}
+.complete.show{display:block}
+.custom{
+  margin-top:18px;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+}
+.custom h3{font-size:13px;margin:0 0 10px}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:10px;
+}
+.field label{font-size:11px;color:var(--muted)}
+.field input{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#faf9fd;
+  outline:none;
+  padding:11px;
+  font-size:12px;
+}
+.field input:focus{border-color:var(--purple)}
+.add{
+  width:100%;
+  border:0;
+  background:#eeeaff;
+  color:var(--purple);
+  padding:11px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:800;
+}
+footer{
+  text-align:center;
+  color:#a19caf;
+  font-size:10px;
+  padding:27px 0;
+}
+@media(max-width:650px){
+  .layout{grid-template-columns:1fr}
+  .intro h1{font-size:25px}
+  .panel{padding:15px}
+  .main-button{width:160px;height:160px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="logo">ف</div>
+    <span>فراسو <small style="display:block;font-size:9px;color:#85839a;font-weight:400">ذکرشمار</small></span>
+  </div>
+  <a class="back" href="/faraso/">بازگشت به فراسو ←</a>
+</header>
+
+<section class="intro">
+  <small>✦ ابزار معنوی فراسو</small>
+  <h1>ذکرشمار</h1>
+  <p>با آرامش ذکر بگو و قدم به قدم پیش برو.</p>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+  <div class="panel-title">
+    <h2>📿 انتخاب ذکر</h2>
+    <span>ذکرهای آماده</span>
+  </div>
+  <div class="items" id="items"></div>
+
+  <div class="custom">
+    <h3>✦ ذکر دلخواه خودت</h3>
+    <div class="field">
+      <label for="customName">نام ذکر</label>
+      <input id="customName" placeholder="مثلاً استغفار">
+    </div>
+    <div class="field">
+      <label for="customText">متن ذکر</label>
+      <input id="customText" placeholder="متن ذکر را وارد کن">
+    </div>
+    <div class="field">
+      <label for="customTotal">تعداد تکرار</label>
+      <input id="customTotal" type="number" min="1" max="1000000" value="100">
+    </div>
+    <button class="add" id="addCustom">+ افزودن ذکر جدید</button>
+  </div>
+</section>
+
+<section class="panel counter">
+  <div class="panel-title">
+    <h2>ذکر انتخاب‌شده</h2>
+    <span>فراسو ✦</span>
+  </div>
+
+  <div class="counter-name" id="activeName">صلوات</div>
+  <div class="arabic" id="activeText">
+    اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ
+  </div>
+
+  <div class="numbers">
+    <span class="current" id="current">۰</span>
+    <span class="total">/ <span id="target">۱۰۰</span></span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <div class="stats">
+    <span>انجام‌شده: <b id="done">۰</b></span>
+    <span>باقی‌مانده: <b id="remaining">۱۰۰</b></span>
+  </div>
+
+  <button class="main-button" id="countButton">ذکر گفتم</button>
+
+  <div class="controls">
+    <button class="secondary" id="undo">↶ یک عدد کم کن</button>
+    <button class="secondary danger" id="reset">شروع مجدد</button>
+  </div>
+
+  <div class="complete" id="complete">
+    ✨ آفرین! تعداد این ذکر کامل شد.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  فراسو | ساخته‌شده برای تجربه‌های بهتر
+</footer>
+
+</div>
+
+<script>
+const defaults = [
+ {id:"salawat",name:"۱۰۰ صلوات",text:"اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ",target:100,icon:"🌸"},
+ {id:"yaali",name:"۱۱۰ یا علی",text:"یا علی",target:110,icon:"✨"},
+ {id:"takbir",name:"تسبیحات - الله‌اکبر",text:"الله اکبر",target:34,icon:"📿"},
+ {id:"hamd",name:"تسبیحات - الحمدلله",text:"الحمدلله",target:33,icon:"🌿"},
+ {id:"tasbih",name:"تسبیحات - سبحان‌الله",text:"سبحان الله",target:33,icon:"🌱"},
+ {id:"la'n",name:"۱۰۰ لعن زیارت عاشورا",text:"اللَّهُمَّ الْعَنْهُمْ جَمِيعًا",target:100,icon:"🕊️"},
+ {id:"salam",name:"۱۰۰ سلام زیارت عاشورا",text:"السَّلَامُ عَلَى الْحُسَيْنِ",target:100,icon:"🌹"}
+];
+
+const STORAGE = "faraso_zekr_v1";
+let items = defaults.map(x=>({...x,count:0}));
+let activeId = "salawat";
+
+const $ = id => document.getElementById(id);
+const fa = n => Number(n).toLocaleString("fa-IR");
+
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE));
+  if(saved && Array.isArray(saved.items)){
+   items=saved.items;
+   if(items.length===0) items=defaults.map(x=>({...x,count:0}));
+   if(!items.some(x=>x.id===saved.activeId)) activeId=items[0].id;
+   else activeId=saved.activeId;
+  }
+ }catch(e){}
+}
+
+function save(){
+ localStorage.setItem(STORAGE,JSON.stringify({
+  items,activeId
+ }));
+}
+
+function active(){
+ return items.find(x=>x.id===activeId) || items[0];
+}
+
+function renderList(){
+ $("items").innerHTML="";
+ items.forEach(item=>{
+  const button=document.createElement("button");
+  button.className="item"+(item.id===activeId?" active":"");
+  const icon=document.createElement("span");
+  icon.className="item-icon";
+  icon.textContent=item.icon||"📿";
+
+  const info=document.createElement("span");
+  info.className="item-info";
+  const name=document.createElement("b");
+  name.textContent=item.name;
+  const sub=document.createElement("small");
+  sub.textContent="هدف: "+fa(item.target);
+  info.append(name,sub);
+
+  const count=document.createElement("span");
+  count.className="item-count";
+  count.textContent=fa(item.count)+"/"+fa(item.target);
+
+  button.append(icon,info,count);
+  button.addEventListener("click",()=>{
+   activeId=item.id;
+   save();
+   render();
+  });
+  $("items").append(button);
+ });
+}
+
+function render(){
+ const item=active();
+ if(!item)return;
+
+ $("activeName").textContent=item.name;
+ $("activeText").textContent=item.text;
+ $("current").textContent=fa(item.count);
+ $("target").textContent=fa(item.target);
+ $("done").textContent=fa(item.count);
+ $("remaining").textContent=fa(Math.max(0,item.target-item.count));
+
+ const percent=Math.min(100,item.count/item.target*100);
+ $("progress").style.width=percent+"%";
+
+ const finished=item.count>=item.target;
+ $("complete").classList.toggle("show",finished);
+ $("countButton").disabled=finished;
+ $("countButton").textContent=finished?"تکمیل شد":"ذکر گفتم";
+
+ renderList();
+ save();
+}
+
+$("countButton").addEventListener("click",()=>{
+ const item=active();
+ if(item.count<item.target){
+  item.count++;
+  render();
+  if(navigator.vibrate) navigator.vibrate(25);
+ }
+});
+
+$("undo").addEventListener("click",()=>{
+ const item=active();
+ if(item.count>0){
+  item.count--;
+  render();
+ }
+});
+
+$("reset").addEventListener("click",()=>{
+ const item=active();
+ if(confirm("شمارنده این ذکر از ابتدا شروع شود؟")){
+  item.count=0;
+  render();
+ }
+});
+
+$("addCustom").addEventListener("click",()=>{
+ const name=$("customName").value.trim();
+ const text=$("customText").value.trim();
+ const target=Number($("customTotal").value);
+
+ if(!name||!text){
+  alert("نام و متن ذکر را وارد کن.");
+  return;
+ }
+ if(!Number.isSafeInteger(target)||target<1||target>1000000){
+  alert("تعداد باید بین ۱ تا ۱۰۰۰۰۰۰ باشد.");
+  return;
+ }
+
+ const id="custom-"+Date.now();
+ items.push({
+  id,name,text,target,count:0,icon:"💜"
+ });
+
+ activeId=id;
+ $("customName").value="";
+ $("customText").value="";
+ $("customTotal").value="100";
+ render();
+});
+
+load();
+render();
+</script>
+</body>
+</html>
