@@ -13,25 +13,25 @@ const shown=apps.filter(a=>(category==="all"||a.cat===category)&&(a.name+" "+a.d
 $("#count").textContent=new Intl.NumberFormat("fa-IR").format(shown.length)+" برنامه";
 grid.innerHTML=shown.map(a=>`<article class="card"><div class="cardtop"><div class="appicon ${a.tone}">${a.icon}</div><span class="tag">${a.catName}</span></div><h3>${a.name}</h3><p>${a.desc}</p><div class="cardbottom"><span class="status">${(a.id==="goftarnegar"||a.id==="zekrshomar"||a.id==="calculator")?"آماده اجرا":"در حال آماده‌سازی"}</span><button class="open" data-id="${a.id}">مشاهده برنامه ←</button></div></article>`).join("");
 $("#empty").hidden=shown.length>0;
-grid.hidden=!shown.length
+grid.hidden=!shown.length;
 }
 
 document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{
 category=b.dataset.cat;
 document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("chosen",x===b));
-render()
+render();
 });
 
 $("#search").oninput=e=>{
 term=e.target.value.trim();
-render()
+render();
 };
 
 $("#reset").onclick=()=>{
 $("#search").value="";
 term="";
 category="all";
-document.querySelector('[data-cat="all"]').click()
+document.querySelector('[data-cat="all"]').click();
 };
 
 grid.onclick=async e=>{
@@ -100,7 +100,7 @@ $("#year").textContent=new Date().getFullYear();
 document.addEventListener("keydown",e=>{
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
 e.preventDefault();
-$("#search").focus()
+$("#search").focus();
 }
 });
 
