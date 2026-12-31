@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ماشین حساب | فراسو</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #101827;
+      font-family: Tahoma, sans-serif;
+      color: white;
+    }
+
+    .calculator {
+      width: 340px;
+      padding: 22px;
+      background: #1d293b;
+      border-radius: 24px;
+      box-shadow: 0 15px 40px #0005;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0 0 20px;
+    }
+
+    #display {
+      width: 100%;
+      height: 75px;
+      margin-bottom: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: #0d1523;
+      color: white;
+      font-size: 30px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 58px;
+      border: none;
+      border-radius: 14px;
+      background: #34445b;
+      color: white;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.2);
+    }
+
+    .operator {
+      background: #168b83;
+    }
+
+    .special {
+      background: #52647d;
+    }
+
+    .equal {
+      background: #e49b38;
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calculator">
+    <h2>ماشین حساب 🧮</h2>
+
+    <input id="display" type="text" value="0" readonly>
+
+    <div class="buttons">
+      <button class="special" onclick="clearDisplay()">AC</button>
+      <button class="special" onclick="changeSign()">±</button>
+      <button class="special" onclick="percent()">%</button>
+      <button class="operator" onclick="chooseOperator('/')">÷</button>
+
+      <button onclick="number('7')">7</button>
+      <button onclick="number('8')">8</button>
+      <button onclick="number('9')">9</button>
+      <button class="operator" onclick="chooseOperator('*')">×</button>
+
+      <button onclick="number('4')">4</button>
+      <button onclick="number('5')">5</button>
+      <button onclick="number('6')">6</button>
+      <button class="operator" onclick="chooseOperator('-')">−</button>
+
+      <button onclick="number('1')">1</button>
+      <button onclick="number('2')">2</button>
+      <button onclick="number('3')">3</button>
+      <button class="operator" onclick="chooseOperator('+')">+</button>
+
+      <button class="special" onclick="backspace()">⌫</button>
+      <button class="zero" onclick="number('0')">0</button>
+      <button onclick="decimal()">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    let firstNumber = null;
+    let operator = null;
+    let waitingForNumber = false;
+
+    function number(value) {
+      if (waitingForNumber || display.value === "0") {
+        display.value = value;
+        waitingForNumber = false;
+      } else {
+        display.value += value;
+      }
+    }
+
+    function decimal() {
+      if (waitingForNumber) {
+        display.value = "0.";
+        waitingForNumber = false;
+      } else if (!display.value.includes(".")) {
+        display.value += ".";
+      }
+    }
+
+    function clearDisplay() {
+      display.value = "0";
+      firstNumber = null;
+      operator = null;
+      waitingForNumber = false;
+    }
+
+    function chooseOperator(op) {
+      firstNumber = Number(display.value);
+      operator = op;
+      waitingForNumber = true;
+    }
+
+    function calculate() {
+      if (operator === null || firstNumber === null) return;
+
+      const secondNumber = Number(display.value);
+      let result;
+
+      switch (operator) {
+        case "+":
+          result = firstNumber + secondNumber;
+          break;
+        case "-":
+          result = firstNumber - secondNumber;
+          break;
+        case "*":
+          result = firstNumber * secondNumber;
+          break;
+        case "/":
+          result = secondNumber === 0
+            ? "خطا"
+            : firstNumber / secondNumber;
+          break;
+      }
+
+      display.value = String(result);
+      firstNumber = null;
+      operator = null;
+      waitingForNumber = true;
+    }
+
+    function percent() {
+      display.value = String(Number(display.value) / 100);
+    }
+
+    function changeSign() {
+      display.value = String(Number(display.value) * -1);
+    }
+
+    function backspace() {
+      if (display.value.length <= 1) {
+        display.value = "0";
+      } else {
+        display.value = display.value.slice(0, -1);
+      }
+    }
+  </script>
+
+</body>
+</html>
