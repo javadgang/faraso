@@ -30,11 +30,11 @@ const apps = [
   {
     id: "converter",
     name: "تبدیل‌گر فرمت",
-    desc: "تبدیل فرمت فایل‌های صوتی، تصویری، ویدیویی و اسناد.",
+    desc: "تبدیل فایل‌ها به فرمت‌های مختلف به‌سادگی و سرعت.",
     cat: "tools",
     catName: "ابزار",
     icon: "🔄",
-    tone: "pink"
+    tone: "amber"
   },
   {
     id: "eitaa-fun",
@@ -57,9 +57,7 @@ const modal = $("#modal");
 function render() {
   const shown = apps.filter(a =>
     (category === "all" || a.cat === category) &&
-    (a.name + " " + a.desc)
-      .toLowerCase()
-      .includes(term.toLowerCase())
+    (a.name + " " + a.desc).toLowerCase().includes(term.toLowerCase())
   );
 
   $("#count").textContent =
@@ -71,19 +69,14 @@ function render() {
         <div class="appicon ${a.tone}">${a.icon}</div>
         <span class="tag">${a.catName}</span>
       </div>
-
       <h3>${a.name}</h3>
       <p>${a.desc}</p>
-
       <div class="cardbottom">
-        <span class="status">
-          ${
-            ["goftarnegar", "zekrshomar", "calculator", "converter"].includes(a.id)
-              ? "آماده اجرا"
-              : "در حال آماده‌سازی"
-          }
-        </span>
-
+        <span class="status">${
+          ["goftarnegar", "zekrshomar", "calculator", "converter"].includes(a.id)
+            ? "آماده اجرا"
+            : "در حال آماده‌سازی"
+        }</span>
         <button class="open" data-id="${a.id}">
           مشاهده برنامه ←
         </button>
@@ -98,11 +91,9 @@ function render() {
 document.querySelectorAll("[data-cat]").forEach(b => {
   b.onclick = () => {
     category = b.dataset.cat;
-
-    document.querySelectorAll("[data-cat]").forEach(x => {
-      x.classList.toggle("chosen", x === b);
-    });
-
+    document.querySelectorAll("[data-cat]").forEach(x =>
+      x.classList.toggle("chosen", x === b)
+    );
     render();
   };
 });
@@ -128,27 +119,22 @@ grid.onclick = async e => {
 
   try {
     if (!window.faraso) {
-      throw new Error(
-        "سامانه ورود فراسو بارگذاری نشده است. صفحه را تازه‌سازی کن."
-      );
+      throw new Error("سامانه ورود فراسو بارگذاری نشده است. صفحه را تازه‌سازی کن.");
     }
 
     const targets = {
       goftarnegar: "/faraso/apps/goftar/",
       calculator: "/faraso/apps/calculator/",
-      converter: "/faraso/apps/converter/"
+      converter: "/faraso/apps/converter/",
+      zekrshomar: "/faraso/apps/zekrshomar/"
     };
 
-    const target = targets[a.id] || null;
+    const target = targets[a.id];
 
     if (target) {
       const u = new URL(location.href);
       u.searchParams.set("next", target);
-      history.replaceState(
-        null,
-        "",
-        u.pathname + u.search + u.hash
-      );
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
     }
 
     await window.faraso.ready;
@@ -158,23 +144,8 @@ grid.onclick = async e => {
       return;
     }
 
-    if (a.id === "goftarnegar") {
-      window.location.assign("/faraso/apps/goftar/");
-      return;
-    }
-
-    if (a.id === "zekrshomar") {
-      window.location.assign("/faraso/apps/zekrshomar/");
-      return;
-    }
-
-    if (a.id === "calculator") {
-      window.location.assign("/faraso/apps/calculator/");
-      return;
-    }
-
-    if (a.id === "converter") {
-      window.location.assign("/faraso/apps/converter/");
+    if (target) {
+      window.location.assign(target);
       return;
     }
 
@@ -182,36 +153,25 @@ grid.onclick = async e => {
     $("#modalTitle").textContent = a.name;
     $("#modalDesc").textContent = a.desc;
     $("#modalCat").textContent = a.catName;
-
     modal.showModal();
 
   } catch (err) {
-    const msg =
-      err?.message || "اجرای برنامه با مشکل روبه‌رو شد.";
-
+    const msg = err?.message || "اجرای برنامه با مشکل روبه‌رو شد.";
     const lm = $("#loginMessage");
+
     if (lm) lm.textContent = msg;
 
     try {
       await window.faraso?.openAccount();
     } catch {}
 
-    if (!$("#accountModal")?.open) {
-      alert(msg);
-    }
+    if (!$("#accountModal")?.open) alert(msg);
   }
 };
 
-$("#close").onclick = $("#ok").onclick = () => {
-  modal.close();
-};
-
+$("#close").onclick = $("#ok").onclick = () => modal.close();
 $("#account").onclick = () => window.faraso.openAccount();
-
-$("#menu").onclick = () => {
-  $("#nav").classList.toggle("open");
-};
-
+$("#menu").onclick = () => $("#nav").classList.toggle("open");
 $("#year").textContent = new Date().getFullYear();
 
 document.addEventListener("keydown", e => {
