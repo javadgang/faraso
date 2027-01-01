@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تبدیل‌گر فرمت | فراسو</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="converter">
+    <header>
+      <a href="../../index.html" class="back">← بازگشت به فراسو</a>
+      <div class="logo">فراسو</div>
+      <h1>تبدیل‌گر فرمت فایل</h1>
+      <p>فرمت فایل‌هایت را به آسانی تغییر بده.</p>
+    </header>
+
+    <section class="upload-box">
+      <div class="upload-icon">📁</div>
+      <h2>فایل خود را انتخاب کن</h2>
+      <p>فایل ویدیویی، صوتی یا تصویری خود را وارد کن.</p>
+
+      <label for="fileInput" class="upload-label">
+        انتخاب فایل
+      </label>
+      <input type="file" id="fileInput">
+
+      <p id="fileName" class="file-name">
+        هنوز فایلی انتخاب نشده است.
+      </p>
+    </section>
+
+    <section class="format-section">
+      <h2>انتخاب فرمت خروجی</h2>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="جست‌وجوی فرمت..."
+      >
+
+      <div id="formatList"></div>
+    </section>
+
+    <section id="formatInfo" class="info-box hidden">
+      <h2 id="infoTitle"></h2>
+      <p id="infoDescription"></p>
+      <p id="infoUsage"></p>
+      <p id="infoConversion"></p>
+      <button id="closeInfo">بستن اطلاعات</button>
+    </section>
+
+    <button id="convertButton" class="convert-btn" disabled>
+      تبدیل فایل
+    </button>
+
+    <div id="progressBox" class="progress-box hidden">
+      <p id="status">آماده‌سازی...</p>
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+
+    <a id="downloadLink" class="download hidden" download>
+      دریافت فایل تبدیل‌شده
+    </a>
+
+    <p class="notice">
+      تبدیل فایل‌های بزرگ ممکن است زمان‌بر باشد.
+      همه فرمت‌ها و کدک‌ها در مرورگر پشتیبانی نمی‌شوند.
+    </p>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
